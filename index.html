@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meme Forge · Solana Token Studio</title>  <script type="module" crossorigin src="./assets/index-BJOUnAna.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZ4K1nwT.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><b>✦</b> Meme Forge</a><div class="wallet"><label class="sr" for="network">Solana network</label><select id="network"><option value="devnet">Devnet</option><option value="mainnet">Mainnet</option></select><button id="connect" type="button">Connect Phantom</button></div></div></header>
+<main>
+<section class="hero"><p class="eyebrow"><span></span> SOLANA TOKEN STUDIO</p><h1>Make it a <em>memecoin.</em></h1><p>Create an SPL token and manage your Raydium liquidity from Phantom.</p></section>
+<div class="grid">
+<section class="panel"><h2>Create token</h2><p class="sub">Mint the initial supply directly to your wallet.</p>
+<form id="mint"><div class="row"><label>Token name<input name="name" maxlength="32" placeholder="Moon Cat" required></label><label>Symbol<input name="symbol" maxlength="10" placeholder="MCAT" required></label></div>
+<div class="row"><label>Initial supply<input name="supply" inputmode="decimal" value="1000000000" required></label><label>Decimals<input name="decimals" type="number" min="0" max="9" value="6" required></label></div>
+<label>Coin logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp" required></label>
+<label>Description<textarea name="description" maxlength="500" rows="2" placeholder="What’s your coin about?"></textarea></label>
+<p class="hint">Meme Forge uploads the logo and metadata for you. Phantom may ask you to sign the uploads before the mint.</p>
+<label class="check"><input type="checkbox" name="fixed" checked> Revoke mint authority after creation</label>
+<button type="submit">Create token</button><div class="status" id="mint-status" aria-live="polite"></div>
+</form></section>
+<section class="panel"><h2>Manage liquidity</h2><p class="sub">Withdraw your LP position from an existing Raydium CPMM pool and receive both pool assets.</p>
+<form id="pool">
+<label>Raydium pool address<input name="pool" placeholder="Paste the pool address" required></label>
+<label>Slippage tolerance (%)<input name="slippage" inputmode="decimal" type="number" min="0.1" max="5" step="0.1" value="0.5" required></label>
+<button type="submit" class="secondary">Check position</button>
+<dl id="position" hidden><dt>Your LP balance</dt><dd id="lp"></dd><dt>Pool assets</dt><dd id="assets"></dd></dl>
+<button id="withdraw" type="button" class="withdraw" hidden>Withdraw 100% of my LP</button>
+<div class="status" id="pool-status" aria-live="polite"></div>
+</form></section></div>
+<section id="market" class="panel market" hidden aria-labelledby="market-title">
+<div class="market-head"><div><h2 id="market-title">Price chart</h2><p class="sub" id="chart-mint"></p></div>
+<label>Interval<select id="chart-interval"><option value="1">1 min</option><option value="5" selected>5 min</option><option value="15">15 min</option><option value="60">1 hour</option></select></label></div>
+<p id="chart-status" class="sub" aria-live="polite"></p>
+<canvas id="candles" width="960" height="340" role="img" aria-label="USD candlestick chart" hidden></canvas>
+</section>
+<footer><span id="wallet-status" aria-live="polite">Wallet disconnected</span><span>Solana · Raydium CPMM</span></footer>
+</main></body></html>
